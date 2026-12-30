@@ -21,6 +21,8 @@ A person always makes the final decision; the agent does the reading, checking a
 
 ![Architecture](docs/architecture.svg)
 
+**From documents to decision:** [`docs/data-flow.svg`](docs/data-flow.svg) shows what the broker uploads, what the agent pulls out of each file, what it compares and checks, and what it gives back.
+
 One endpoint, `POST /triage`, takes 4 uploaded files and runs 6 steps:
 
 | Step | What happens | Who does it |

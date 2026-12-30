@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 960" width="1500" height="960" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <title>Tarnfield Triage Desk - Data flow</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      text  { white-space: pre; }  /* keep repeated spaces (for aligned values and indents) */
+      .col  { font-size: 13px; font-weight: 700; fill: #4b5563; letter-spacing: 0.5px; }
+      .h    { font-size: 14.5px; font-weight: 700; fill: #111827; }
+      .sub  { font-size: 12px; fill: #6b7280; }
+      .s    { font-size: 12.5px; fill: #374151; }
+      .k    { font-size: 12px; font-family: Consolas, Menlo, monospace; fill: #1f2937; }
+      .eg   { font-size: 11.5px; fill: #cf222e; }
+      .tag  { font-size: 10.5px; font-weight: 700; }
+      .file { fill: #f5f5f6; stroke: #9ca3af; stroke-width: 1.2; }
+      .py   { fill: #e8f1ff; stroke: #1f6feb; stroke-width: 1.5; }
+      .ai   { fill: #f1ecff; stroke: #6d4bd8; stroke-width: 1.5; }
+      .chk  { fill: #ffffff; stroke: #4b5563; stroke-width: 1.3; }
+      .hum  { fill: #e9f7ee; stroke: #1a7f37; stroke-width: 1.5; }
+      .line { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1500" height="960" fill="#ffffff"/>
+
+  <!-- ===== Title ===== -->
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#111827">Tarnfield Triage Desk: From documents to decision</text>
+  <text x="30" y="64" class="s">What the broker sends, what the agent pulls out of it, what it checks, and what it gives back. Red notes are real problems caught in the test data.</text>
+
+  <!-- ===== Column headers ===== -->
+  <text x="30"   y="110" class="col">① WHAT THE BROKER UPLOADS</text>
+  <text x="380"  y="110" class="col">② WHAT THE AGENT PULLS OUT</text>
+  <text x="750"  y="110" class="col">③ WHAT IT COMPARES AND CHECKS</text>
+  <text x="1180" y="110" class="col">④ WHAT IT GIVES BACK</text>
+
+  <!-- ================= COLUMN 1: uploads ================= -->
+  <!-- email -->
+  <rect x="30" y="128" width="300" height="160" rx="10" class="file"/>
+  <text x="46" y="152" class="h">email.txt</text>
+  <text x="46" y="170" class="sub">The broker's covering email</text>
+  <text x="46" y="196" class="s">• From: Paul Kowalski &lt;pkowalski@…&gt;</text>
+  <text x="46" y="214" class="s">• Subject: Submission - Maple Street…</text>
+  <text x="46" y="232" class="s">• A short note about the business</text>
+
+  <!-- application -->
+  <rect x="30" y="304" width="300" height="190" rx="10" class="file"/>
+  <text x="46" y="328" class="h">application.pdf</text>
+  <text x="46" y="346" class="sub">The application form</text>
+  <text x="46" y="372" class="s">• Business name, type, description</text>
+  <text x="46" y="390" class="s">• Mailing address and state</text>
+  <text x="46" y="408" class="s">• Total value they want insured</text>
+  <text x="46" y="426" class="s">• Each building: address, year built,</text>
+  <text x="46" y="444" class="s">   construction, sprinklers</text>
+  <text x="46" y="462" class="s">• Applicant signature and date</text>
+
+  <!-- excel -->
+  <rect x="30" y="510" width="300" height="190" rx="10" class="file"/>
+  <text x="46" y="534" class="h">property_schedule.xlsx</text>
+  <text x="46" y="552" class="sub">The building list (one row per building)</text>
+  <text x="46" y="578" class="s">• Address, city, state</text>
+  <text x="46" y="596" class="s">• Construction, year built</text>
+  <text x="46" y="614" class="s">• Sprinklered (Y / N)</text>
+  <text x="46" y="632" class="s">• Building, contents and income values</text>
+  <text x="46" y="650" class="s">• The broker's TOTAL row</text>
+
+  <!-- loss runs -->
+  <rect x="30" y="716" width="300" height="160" rx="10" class="file"/>
+  <text x="46" y="740" class="h">loss_runs.pdf</text>
+  <text x="46" y="758" class="sub">Claims history from the previous insurer</text>
+  <text x="46" y="784" class="s">• One section per policy year</text>
+  <text x="46" y="802" class="s">• Each claim: date, type, description,</text>
+  <text x="46" y="820" class="s">   amount, status</text>
+  <text x="46" y="838" class="s">• "No losses" for clean years</text>
+
+  <!-- arrows col1 -> col2 -->
+  <path d="M330,208 L376,208" class="line" marker-end="url(#arrow)"/>
+  <path d="M330,399 L376,399" class="line" marker-end="url(#arrow)"/>
+  <path d="M330,605 L376,605" class="line" marker-end="url(#arrow)"/>
+  <path d="M330,796 L376,796" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ================= COLUMN 2: extracted ================= -->
+  <!-- from email -->
+  <rect x="380" y="128" width="320" height="160" rx="10" class="py"/>
+  <text x="396" y="152" class="h">From the email</text>
+  <rect x="610" y="139" width="74" height="18" rx="9" fill="#1f6feb"/><text x="647" y="152" text-anchor="middle" class="tag" fill="#fff">PYTHON</text>
+  <text x="396" y="180" class="k">broker name   Paul Kowalski</text>
+  <text x="396" y="200" class="k">first name    Paul</text>
+  <text x="396" y="220" class="k">email         pkowalski@…</text>
+  <text x="396" y="250" class="sub">Used to address the reply email</text>
+  <text x="396" y="268" class="sub">(read exactly from the "From:" line)</text>
+
+  <!-- from application -->
+  <rect x="380" y="304" width="320" height="190" rx="10" class="ai"/>
+  <text x="396" y="328" class="h">From the application</text>
+  <rect x="582" y="317" width="102" height="18" rx="9" fill="#6d4bd8"/><text x="633" y="330" text-anchor="middle" class="tag" fill="#fff">PDF + SARVAM</text>
+  <text x="396" y="356" class="k">business name, type, description</text>
+  <text x="396" y="376" class="k">state                  MI</text>
+  <text x="396" y="396" class="k">total value            $2,200,000</text>
+  <text x="396" y="416" class="k">buildings  address · year · sprinkler</text>
+  <text x="396" y="436" class="k">signed                 No</text>
+  <text x="396" y="466" class="sub">Text pulled from the PDF, Sarvam fills</text>
+  <text x="396" y="484" class="sub">in the fields, Python checks them</text>
+
+  <!-- from excel -->
+  <rect x="380" y="510" width="320" height="190" rx="10" class="py"/>
+  <text x="396" y="534" class="h">From the building list</text>
+  <rect x="610" y="523" width="74" height="18" rx="9" fill="#1f6feb"/><text x="647" y="536" text-anchor="middle" class="tag" fill="#fff">PYTHON</text>
+  <text x="396" y="562" class="k">buildings  address · state ·</text>
+  <text x="396" y="582" class="k">           year · sprinkler · value</text>
+  <text x="396" y="602" class="k">count                  1</text>
+  <text x="396" y="622" class="k">total value            $2,200,000</text>
+  <text x="396" y="652" class="sub">Total added up by the agent itself</text>
+  <text x="396" y="670" class="sub">(the broker's TOTAL row isn't trusted)</text>
+
+  <!-- from loss runs -->
+  <rect x="380" y="716" width="320" height="160" rx="10" class="ai"/>
+  <text x="396" y="740" class="h">From the claims history</text>
+  <rect x="582" y="729" width="102" height="18" rx="9" fill="#6d4bd8"/><text x="633" y="742" text-anchor="middle" class="tag" fill="#fff">PDF + SARVAM</text>
+  <text x="396" y="768" class="k">years covered   2024, 2025, 2026</text>
+  <text x="396" y="788" class="k">number of claims  1</text>
+  <text x="396" y="808" class="k">each claim  date · type · amount</text>
+  <text x="396" y="838" class="sub">Every claim listed, none invented;</text>
+  <text x="396" y="856" class="sub">amounts cleaned to plain numbers</text>
+
+  <!-- bracket col2 -> col3 -->
+  <path d="M708,208 L724,208 L724,796 L708,796" class="line"/>
+  <path d="M724,502 L746,502" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ================= COLUMN 3: checks ================= -->
+  <!-- A: agree -->
+  <rect x="750" y="128" width="390" height="232" rx="10" class="chk"/>
+  <text x="766" y="152" class="h">Do the documents agree?</text>
+  <text x="766" y="170" class="sub">form vs building list · VALUE_MISMATCH, DATA_CONFLICT</text>
+  <text x="766" y="198" class="s">✓ Total value matches (within 2%)</text>
+  <text x="790" y="215" class="eg">Lone Star: $5,000,000 vs $7,250,000</text>
+  <text x="766" y="241" class="s">✓ Same number of buildings</text>
+  <text x="766" y="267" class="s">✓ Addresses match</text>
+  <text x="790" y="284" class="eg">Ridgeview: "123" vs "132" Catawba Valley Rd</text>
+  <text x="766" y="310" class="s">✓ Years built match</text>
+  <text x="790" y="327" class="eg">Ridgeview: 1998 vs 1989</text>
+
+  <!-- B: missing -->
+  <rect x="750" y="376" width="390" height="190" rx="10" class="chk"/>
+  <text x="766" y="400" class="h">Is anything missing?</text>
+  <text x="766" y="418" class="sub">flag: MISSING_INFO</text>
+  <text x="766" y="446" class="s">✓ 5 years of claims history</text>
+  <text x="790" y="463" class="eg">Maple Street: only 3 years (2024-2026)</text>
+  <text x="766" y="489" class="s">✓ Application is signed</text>
+  <text x="790" y="506" class="eg">Maple Street: signature box empty</text>
+  <text x="766" y="532" class="s">✓ Sprinkler status filled in for every building</text>
+  <text x="790" y="549" class="eg">Ridgeview building 2: blank</text>
+
+  <!-- C: rules -->
+  <rect x="750" y="582" width="390" height="294" rx="10" class="chk"/>
+  <text x="766" y="606" class="h">Does it fit Tarnfield's rules?</text>
+  <text x="766" y="624" class="sub">from tarnfield_appetite_guide.md · flag: OUT_OF_APPETITE</text>
+  <text x="766" y="652" class="s">✓ Every building in an approved state</text>
+  <text x="790" y="669" class="eg">Golden Coast Bistro: California</text>
+  <text x="766" y="695" class="s">✓ Total value $25M or less</text>
+  <text x="790" y="712" class="eg">Harborview Hotels: $37,900,000</text>
+  <text x="766" y="738" class="s">✓ 4 claims or fewer</text>
+  <text x="790" y="755" class="eg">Prairie Auto Parts: 6 claims</text>
+  <text x="766" y="781" class="s">✓ No single claim over $250K</text>
+  <text x="790" y="798" class="eg">Prairie Auto Parts: $620,000 fire</text>
+  <text x="766" y="824" class="s">✓ Not a banned type of business</text>
+  <rect x="972" y="812" width="70" height="17" rx="8" fill="#6d4bd8"/><text x="1007" y="824" text-anchor="middle" class="tag" fill="#fff">SARVAM</text>
+  <text x="790" y="841" class="eg">Club Neon: nightclub</text>
+  <text x="766" y="864" class="sub">All other checks are done by Python</text>
+
+  <!-- col3 -> col4 -->
+  <path d="M1148,244 L1162,244 L1162,729 L1148,729" class="line"/>
+  <path d="M1162,240 L1176,240" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ================= COLUMN 4: output ================= -->
+  <!-- verdict rule -->
+  <rect x="1180" y="128" width="290" height="216" rx="10" class="py"/>
+  <text x="1196" y="152" class="h">The verdict</text>
+  <rect x="1380" y="139" width="74" height="18" rx="9" fill="#1f6feb"/><text x="1417" y="152" text-anchor="middle" class="tag" fill="#fff">PYTHON</text>
+  <text x="1196" y="172" class="sub">a fixed rule, never AI</text>
+  <circle cx="1206" cy="200" r="9" fill="#cf222e"/>
+  <text x="1222" y="198" class="s" font-weight="700">RED</text>
+  <text x="1222" y="215" class="sub">any rule broken → politely decline</text>
+  <circle cx="1206" cy="245" r="9" fill="#d4a017"/>
+  <text x="1222" y="243" class="s" font-weight="700">AMBER</text>
+  <text x="1222" y="260" class="sub">paperwork problem → ask the broker</text>
+  <circle cx="1206" cy="290" r="9" fill="#1a7f37"/>
+  <text x="1222" y="288" class="s" font-weight="700">GREEN</text>
+  <text x="1222" y="305" class="sub">nothing found → send to underwriter</text>
+  <text x="1196" y="332" class="sub">RED beats AMBER</text>
+
+  <path d="M1325,344 L1325,358" class="line" marker-end="url(#arrow)"/>
+
+  <!-- report -->
+  <rect x="1180" y="362" width="290" height="414" rx="10" class="chk"/>
+  <text x="1196" y="386" class="h">The triage report</text>
+  <text x="1196" y="412" class="s">1. Verdict + one-line reason</text>
+  <text x="1196" y="434" class="s">2. Every problem, with the document</text>
+  <text x="1196" y="452" class="s">    it came from</text>
+  <text x="1196" y="474" class="s">3. Summary for the underwriter</text>
+  <rect x="1404" y="463" width="56" height="15" rx="7" fill="#6d4bd8"/><text x="1432" y="474" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SARVAM</text>
+  <text x="1196" y="496" class="s">4. Draft email to the broker</text>
+  <rect x="1404" y="485" width="56" height="15" rx="7" fill="#6d4bd8"/><text x="1432" y="496" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SARVAM</text>
+
+  <!-- example -->
+  <rect x="1196" y="514" width="258" height="246" rx="8" fill="#fff8e1" stroke="#c99a06"/>
+  <text x="1210" y="536" class="sub" font-weight="700">EXAMPLE: Maple Street Dental</text>
+  <circle cx="1218" cy="557" r="7" fill="#d4a017"/>
+  <text x="1232" y="562" font-size="15" font-weight="800" fill="#9a6700">AMBER</text>
+  <text x="1210" y="586" class="s">Problems:</text>
+  <text x="1210" y="604" class="sub">• only 3 years of claims (loss_runs.pdf)</text>
+  <text x="1210" y="621" class="sub">• application not signed (application.pdf)</text>
+  <text x="1210" y="646" class="s">Email to Paul Kowalski:</text>
+  <text x="1210" y="666" class="k" font-size="11">Hi Paul,</text>
+  <text x="1210" y="684" class="k" font-size="11">Before we can proceed, please</text>
+  <text x="1210" y="700" class="k" font-size="11">address the following items:</text>
+  <text x="1210" y="716" class="k" font-size="11">- 2 more years of claims</text>
+  <text x="1210" y="732" class="k" font-size="11">- a signed application</text>
+  <text x="1210" y="750" class="k" font-size="11">Tarnfield Underwriting Team</text>
+
+  <path d="M1325,776 L1325,792" class="line" marker-end="url(#arrow)"/>
+
+  <!-- underwriter -->
+  <rect x="1180" y="796" width="290" height="80" rx="10" class="hum"/>
+  <text x="1325" y="828" text-anchor="middle" class="h">Underwriter (a person)</text>
+  <text x="1325" y="850" text-anchor="middle" class="s">reviews and makes the final decision</text>
+
+  <!-- ===== Legend ===== -->
+  <g transform="translate(30,912)">
+    <rect x="0" y="0" width="16" height="16" rx="3" class="file"/><text x="24" y="13" class="s">Uploaded file</text>
+    <rect x="150" y="0" width="16" height="16" rx="3" class="py"/><text x="174" y="13" class="s">Done by Python (exact, free)</text>
+    <rect x="390" y="0" width="16" height="16" rx="3" class="ai"/><text x="414" y="13" class="s">Uses Sarvam AI (Python checks the answer)</text>
+    <rect x="720" y="0" width="16" height="16" rx="3" class="chk"/><text x="744" y="13" class="s">Check / output</text>
+    <text x="880" y="13" class="eg">Red = real problem caught in the 8 test submissions</text>
+  </g>
+</svg>
