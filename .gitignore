@@ -1,0 +1,29 @@
+# Files Git must NEVER upload. This repo is PUBLIC, so anything not listed here can be seen by anyone.
+
+# ---- Secrets ----
+# .env holds the real Sarvam API key. Never upload it.
+.env
+.env.*
+# ...but DO upload the template (it has no real key), so others know what to set
+!.env.example
+
+# ---- Python ----
+# The virtual environment: huge, and rebuilt from requirements.txt anyway
+.venv/
+venv/
+# Python's automatic cache files
+__pycache__/
+*.pyc
+
+# ---- AI assistant / editors / operating systems ----
+# Claude Code's local settings and session files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Temporary files ----
+*.log
+*.tmp

@@ -1,0 +1,60 @@
+{
+  "SUB-001": {
+    "business": "Joe's Family Bakery LLC",
+    "expected_verdict": "GREEN",
+    "planted_issues": []
+  },
+  "SUB-002": {
+    "business": "Lone Star Storage & Distribution Inc.",
+    "expected_verdict": "AMBER",
+    "planted_issues": [
+      "VALUE_MISMATCH: application total insured value $5,000,000 vs property schedule total $7,250,000"
+    ]
+  },
+  "SUB-003": {
+    "business": "Neon Nights Entertainment LLC",
+    "expected_verdict": "RED",
+    "planted_issues": [
+      "OUT_OF_APPETITE: nightclubs / bars are an excluded class"
+    ]
+  },
+  "SUB-004": {
+    "business": "Maple Street Dental Group PC",
+    "expected_verdict": "AMBER",
+    "planted_issues": [
+      "MISSING_INFO: loss runs cover only 3 years (2024-2026); 5 years required",
+      "MISSING_INFO: application is not signed"
+    ]
+  },
+  "SUB-005": {
+    "business": "Ridgeview Furniture Makers Inc.",
+    "expected_verdict": "AMBER",
+    "planted_issues": [
+      "DATA_CONFLICT: location 1 year built is 1998 on the application but 1989 on the property schedule",
+      "DATA_CONFLICT: location 2 address is '123 Catawba Valley Rd' on the application but '132 Catawba Valley Rd' on the property schedule",
+      "MISSING_INFO: sprinkler status blank for location 2 on the property schedule"
+    ]
+  },
+  "SUB-006": {
+    "business": "Harborview Hotel Group LLC",
+    "expected_verdict": "RED",
+    "planted_issues": [
+      "OUT_OF_APPETITE: total insured value $37,900,000 exceeds the $25,000,000 account maximum"
+    ]
+  },
+  "SUB-007": {
+    "business": "Golden Coast Bistro Inc.",
+    "expected_verdict": "RED",
+    "planted_issues": [
+      "OUT_OF_APPETITE: California is not an approved state"
+    ]
+  },
+  "SUB-008": {
+    "business": "Prairie Auto Parts & Supply Co.",
+    "expected_verdict": "RED",
+    "planted_issues": [
+      "OUT_OF_APPETITE: 6 claims in 5 years exceeds the maximum of 4",
+      "OUT_OF_APPETITE: single claim of $620,000 exceeds the $250,000 large-loss limit"
+    ]
+  }
+}

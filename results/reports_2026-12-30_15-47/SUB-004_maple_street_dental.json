@@ -1,0 +1,83 @@
+{
+  "status": "done",
+  "verdict": "AMBER",
+  "verdict_reason": "In appetite, but 2 paperwork issue(s) need fixing before quoting.",
+  "summary": "Maple Street Dental Group PC is a dental office located in MI with a total insured value of $2,200,000. The submission is in appetite but has received an AMBER verdict because the claims history covers only 3 years instead of the required 5 years, and the application is not signed.",
+  "broker_email": {
+    "to": "Paul Kowalski <pkowalski@lakeshoreins.example>",
+    "subject": "Submission Review: Maple Street Dental Group PC",
+    "body": "Hi Paul,\n\nThank you for submitting the application for Maple Street Dental Group PC. Before we can proceed, please address the following items:\n\n- Claims history covers only 3 year(s) (2024-2026); 5 years are required.\n- The application is not signed.\n\nPlease reply with these items. We look forward to receiving them.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 2,
+  "flags": [
+    {
+      "type": "MISSING_INFO",
+      "message": "Claims history covers only 3 year(s) (2024-2026); 5 years are required.",
+      "sources": [
+        "loss_runs.pdf"
+      ]
+    },
+    {
+      "type": "MISSING_INFO",
+      "message": "The application is not signed.",
+      "sources": [
+        "application.pdf"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Maple Street Dental Group PC",
+    "business_type": "Dental office",
+    "description": "General and cosmetic dental practice. 6 treatment rooms, on-site X-ray.",
+    "state": "MI",
+    "total_insured_value": 2200000,
+    "locations": [
+      {
+        "address": "3300 Maple St SE",
+        "city": "Grand Rapids",
+        "state": "MI",
+        "construction": "Joisted masonry",
+        "year_built": 2001,
+        "sprinklered": "N"
+      }
+    ],
+    "signature_text": null,
+    "signed": false
+  },
+  "property_schedule": {
+    "location_count": 1,
+    "total_insured_value": 2200000,
+    "locations": [
+      {
+        "address": "3300 Maple St SE",
+        "city": "Grand Rapids",
+        "state": "MI",
+        "construction": "Joisted masonry",
+        "year_built": 2001,
+        "sprinklered": "N",
+        "building_value": 1200000,
+        "contents_value": 650000,
+        "business_income": 350000,
+        "total_value": 2200000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 1,
+    "claims": [
+      {
+        "date": "2025-06-30",
+        "type": "Property",
+        "description": "Water damage from burst pipe",
+        "amount": 27900,
+        "status": "Closed"
+      }
+    ]
+  }
+}

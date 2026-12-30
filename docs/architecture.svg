@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 910" width="1200" height="910" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <title>Tarnfield Triage Desk - Architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .h  { font-size: 15px; font-weight: 600; fill: #111827; }
+      .s  { font-size: 12.5px; fill: #374151; }
+      .xs { font-size: 11.5px; fill: #6b7280; }
+      .ai   { fill: #f1ecff; stroke: #6d4bd8; stroke-width: 1.5; }
+      .py   { fill: #e8f1ff; stroke: #1f6feb; stroke-width: 1.5; }
+      .data { fill: #f5f5f6; stroke: #9ca3af; stroke-width: 1.2; }
+      .hum  { fill: #e9f7ee; stroke: #1a7f37; stroke-width: 1.5; }
+      .line { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="910" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="30" y="42" font-size="24" font-weight="700" fill="#111827">Tarnfield Triage Desk: How it works</text>
+  <text x="30" y="66" class="s">A broker's submission goes in; a GREEN / AMBER / RED verdict, the reasons and a draft broker email come out in about 2 seconds.</text>
+
+  <!-- ===== LEFT: broker submission ===== -->
+  <rect x="30" y="100" width="220" height="430" rx="12" class="data"/>
+  <text x="140" y="128" text-anchor="middle" class="h">Broker submission</text>
+  <text x="140" y="146" text-anchor="middle" class="xs">4 files uploaded to POST /triage</text>
+
+  <rect x="50" y="168" width="180" height="62" rx="8" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="140" y="194" text-anchor="middle" class="s" font-weight="600">email.txt</text>
+  <text x="140" y="213" text-anchor="middle" class="xs">who to reply to (From: line)</text>
+
+  <rect x="50" y="248" width="180" height="62" rx="8" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="140" y="274" text-anchor="middle" class="s" font-weight="600">application.pdf</text>
+  <text x="140" y="293" text-anchor="middle" class="xs">who they are, what they want</text>
+
+  <rect x="50" y="328" width="180" height="62" rx="8" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="140" y="354" text-anchor="middle" class="s" font-weight="600">property_schedule.xlsx</text>
+  <text x="140" y="373" text-anchor="middle" class="xs">list of buildings + values</text>
+
+  <rect x="50" y="408" width="180" height="62" rx="8" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="140" y="434" text-anchor="middle" class="s" font-weight="600">loss_runs.pdf</text>
+  <text x="140" y="453" text-anchor="middle" class="xs">past claims (5 years)</text>
+
+  <text x="140" y="500" text-anchor="middle" class="xs">Test data: submissions/</text>
+  <text x="140" y="516" text-anchor="middle" class="xs">8 fake cases, mistakes planted</text>
+
+  <path d="M250,315 L286,315" class="line" marker-end="url(#arrow)"/>
+
+  <!-- ===== MIDDLE: backend ===== -->
+  <rect x="290" y="88" width="620" height="700" rx="14" fill="#fbfbfd" stroke="#9aa3ad" stroke-dasharray="6 4"/>
+  <text x="312" y="115" class="h">FastAPI backend · backend/app</text>
+  <text x="312" y="136" class="xs">POST /triage runs steps 1 → 6   ·   GET /health   ·   GET /health/llm</text>
+
+  <!-- step 1: upload check -->
+  <circle cx="318" cy="182" r="13" fill="#111827"/><text x="318" y="187" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+  <rect x="345" y="150" width="540" height="64" rx="10" class="py"/>
+  <text x="365" y="177" class="h">Check the uploads</text>
+  <text x="365" y="199" class="s">Python: all 4 files there, not empty, right type? If not: "Please upload all files"</text>
+
+  <path d="M615,214 L615,232" class="line" marker-end="url(#arrow)"/>
+
+  <!-- step 2: read -->
+  <circle cx="318" cy="279" r="15" fill="#111827"/><text x="318" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2·3</text>
+  <rect x="345" y="234" width="320" height="90" rx="10" class="ai"/>
+  <text x="365" y="261" class="h">Read the PDFs</text>
+  <text x="365" y="283" class="s">Python (pypdf) pulls the text, then</text>
+  <text x="365" y="303" class="s">Sarvam fills a fixed form; Python checks it</text>
+  <rect x="680" y="234" width="205" height="90" rx="10" class="py"/>
+  <text x="698" y="261" class="h">Read the Excel</text>
+  <text x="698" y="283" class="s">Python (openpyxl)</text>
+  <text x="698" y="303" class="s">buildings + our own total</text>
+
+  <path d="M615,324 L615,342" class="line" marker-end="url(#arrow)"/>
+
+  <!-- step 3: cross-check -->
+  <circle cx="318" cy="381" r="13" fill="#111827"/><text x="318" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+  <rect x="345" y="344" width="540" height="74" rx="10" class="py"/>
+  <text x="365" y="370" class="h">Cross-check the documents</text>
+  <text x="365" y="390" class="s">Python: totals match (2%) · same buildings · addresses · years built</text>
+  <text x="365" y="408" class="s">5 years of claims? · form signed? · sprinkler info filled in?</text>
+
+  <path d="M615,418 L615,436" class="line" marker-end="url(#arrow)"/>
+
+  <!-- step 4: rules + judgment -->
+  <circle cx="318" cy="486" r="13" fill="#111827"/><text x="318" y="491" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+  <rect x="345" y="438" width="320" height="96" rx="10" class="py"/>
+  <text x="365" y="465" class="h">Check Tarnfield's rules</text>
+  <text x="365" y="487" class="s">Python: approved states · $25M size cap</text>
+  <text x="365" y="507" class="s">max 4 claims · no claim over $250K</text>
+  <rect x="680" y="438" width="205" height="96" rx="10" class="ai"/>
+  <text x="698" y="465" class="h">Judgment call</text>
+  <text x="698" y="487" class="s">Sarvam: banned type of</text>
+  <text x="698" y="507" class="s">business (e.g. nightclub)?</text>
+  <text x="698" y="524" class="xs">Python checks the answer</text>
+
+  <path d="M615,534 L615,552" class="line" marker-end="url(#arrow)"/>
+
+  <!-- step 5: verdict -->
+  <circle cx="318" cy="602" r="13" fill="#111827"/><text x="318" y="607" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text>
+  <rect x="345" y="554" width="320" height="96" rx="10" class="py"/>
+  <text x="365" y="581" class="h">Decide the verdict</text>
+  <text x="365" y="603" class="s">Python: any broken rule = RED</text>
+  <text x="365" y="623" class="s">else any paperwork issue = AMBER</text>
+  <text x="365" y="640" class="s">else GREEN</text>
+  <rect x="680" y="554" width="205" height="96" rx="10" class="ai"/>
+  <text x="698" y="581" class="h">Write it up</text>
+  <text x="698" y="603" class="s">Sarvam: summary +</text>
+  <text x="698" y="623" class="s">broker email</text>
+  <text x="698" y="640" class="xs">template if Sarvam fails</text>
+
+  <!-- services note -->
+  <rect x="345" y="680" width="540" height="82" rx="10" class="data"/>
+  <text x="365" y="706" class="h">app/services/sarvam.py</text>
+  <text x="365" y="727" class="s">Every Sarvam call goes through this one file (model: sarvam-105b-conversations).</text>
+  <text x="365" y="746" class="s">Key read from backend/.env. Python always checks Sarvam's answers.</text>
+
+  <!-- ===== RIGHT column ===== -->
+  <!-- status -->
+  <rect x="940" y="100" width="230" height="178" rx="12" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="958" y="126" class="h">Status</text>
+  <text x="958" y="150" class="s" fill="#1a7f37">✓ Steps 1 → 6 built</text>
+  <text x="958" y="170" class="s" fill="#1a7f37">✓ Sarvam connected</text>
+  <text x="958" y="190" class="s" fill="#1a7f37">✓ Scoreboard passing</text>
+  <text x="958" y="210" class="s" fill="#1a7f37">✓ 8 fake submissions</text>
+  <text x="958" y="236" class="s" fill="#9a6700">◌ Later: AI column mapper</text>
+  <text x="958" y="256" class="s" fill="#9a6700">◌ Later: scanned PDFs</text>
+
+  <!-- scoreboard -->
+  <rect x="940" y="296" width="230" height="122" rx="12" class="data"/>
+  <text x="958" y="322" class="h">Scoreboard</text>
+  <text x="958" y="344" class="xs">backend/scripts/scoreboard.py</text>
+  <text x="958" y="364" class="s">8/8 verdicts correct</text>
+  <text x="958" y="383" class="s">11/11 planted issues caught</text>
+  <text x="958" y="402" class="s">0 false alarms</text>
+
+  <!-- rulebook -->
+  <rect x="940" y="440" width="230" height="92" rx="12" class="data"/>
+  <text x="958" y="466" class="h">Rulebook</text>
+  <text x="958" y="488" class="s">tarnfield_appetite_guide.md</text>
+  <text x="958" y="508" class="xs">states · banned businesses · limits</text>
+  <path d="M940,486 L889,486" class="line" marker-end="url(#arrow)"/>
+
+  <!-- result -->
+  <path d="M885,602 L936,602" class="line" marker-end="url(#arrow)"/>
+  <rect x="940" y="554" width="230" height="196" rx="12" fill="#ffffff" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="958" y="580" class="h">Triage report</text>
+  <circle cx="968" cy="608" r="9" fill="#1a7f37"/>
+  <text x="986" y="604" class="s" font-weight="600">GREEN</text>
+  <text x="986" y="620" class="xs">send to underwriter to price</text>
+  <circle cx="968" cy="652" r="9" fill="#d4a017"/>
+  <text x="986" y="648" class="s" font-weight="600">AMBER</text>
+  <text x="986" y="664" class="xs">ask broker for missing / fix</text>
+  <circle cx="968" cy="696" r="9" fill="#cf222e"/>
+  <text x="986" y="692" class="s" font-weight="600">RED</text>
+  <text x="986" y="708" class="xs">politely decline</text>
+  <text x="958" y="736" class="xs">+ flags with sources + draft email</text>
+
+  <!-- human -->
+  <path d="M1055,750 L1055,774" class="line" marker-end="url(#arrow)"/>
+  <rect x="940" y="776" width="230" height="64" rx="12" class="hum"/>
+  <text x="1055" y="802" text-anchor="middle" class="h">Underwriter (a person)</text>
+  <text x="1055" y="822" text-anchor="middle" class="s">makes the final decision</text>
+
+  <!-- ===== legend ===== -->
+  <g transform="translate(30,868)">
+    <rect x="0" y="0" width="16" height="16" rx="3" class="ai"/>
+    <text x="24" y="13" class="s">Sarvam AI: reads, judges &amp; writes</text>
+    <rect x="270" y="0" width="16" height="16" rx="3" class="py"/>
+    <text x="294" y="13" class="s">Python code: exact rules &amp; maths</text>
+    <rect x="530" y="0" width="16" height="16" rx="3" class="data"/>
+    <text x="554" y="13" class="s">Files / data</text>
+    <rect x="660" y="0" width="16" height="16" rx="3" class="hum"/>
+    <text x="684" y="13" class="s">Person</text>
+  </g>
+</svg>

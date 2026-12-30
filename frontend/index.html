@@ -1,0 +1,144 @@
+<!doctype html>
+<!--
+  Tarnfield Triage Desk - simple frontend.
+
+  Plain HTML + CSS + JavaScript: no build step, no npm.
+  The page talks to the backend API (POST /triage) from app.js.
+
+  Two ways to open it:
+    1. Served by the backend (simplest; this is how it runs on Render):
+           start the backend, then open http://127.0.0.1:8000/
+    2. Served on its own (backend must also be running on port 8000):
+           cd frontend
+           python -m http.server 5500
+       then open http://localhost:5500
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarnfield Triage Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Top bar: name + server status ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Tarnfield Triage Desk</span>
+      <span class="brand-sub">AI triage for commercial insurance submissions</span>
+    </div>
+    <div class="status">
+      <span id="api-status" class="pill pill-checking">Checking server…</span>
+      <button id="test-ai" class="link-btn" type="button" title="Sends 'hi' to Sarvam (one tiny AI call)">Test AI</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. Upload ===== -->
+    <section class="card">
+      <h2>Upload the broker's submission</h2>
+      <p class="muted">All 4 files are required. Drop them all here at once, or choose each one below.</p>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <strong>Drop all 4 files here</strong>
+        <span class="muted small">email.txt · application.pdf · property_schedule.xlsx · loss_runs.pdf</span>
+      </div>
+
+      <form id="triage-form" novalidate>
+        <div class="file-grid">
+          <label class="file-field">
+            <span class="file-title">Broker email <span class="file-type">.txt</span></span>
+            <input type="file" name="email" accept=".txt">
+            <span class="file-row"><span class="choose-btn">Choose file</span><span class="file-name">No file chosen</span></span>
+          </label>
+          <label class="file-field">
+            <span class="file-title">Application form <span class="file-type">.pdf</span></span>
+            <input type="file" name="application" accept=".pdf">
+            <span class="file-row"><span class="choose-btn">Choose file</span><span class="file-name">No file chosen</span></span>
+          </label>
+          <label class="file-field">
+            <span class="file-title">Building list <span class="file-type">.xlsx</span></span>
+            <input type="file" name="property_schedule" accept=".xlsx">
+            <span class="file-row"><span class="choose-btn">Choose file</span><span class="file-name">No file chosen</span></span>
+          </label>
+          <label class="file-field">
+            <span class="file-title">Claims history <span class="file-type">.pdf</span></span>
+            <input type="file" name="loss_runs" accept=".pdf">
+            <span class="file-row"><span class="choose-btn">Choose file</span><span class="file-name">No file chosen</span></span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="run-btn" class="btn-primary" type="submit">Run triage</button>
+          <button id="reset-btn" class="btn-secondary" type="button">Clear</button>
+        </div>
+      </form>
+
+      <!-- Errors: missing files, server errors -->
+      <div id="form-error" class="alert" role="alert" hidden></div>
+    </section>
+
+    <!-- ===== 2. Loading ===== -->
+    <section id="loading" class="card loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <strong>Triaging the submission…</strong>
+        <p id="loading-step" class="muted">Checking the uploads</p>
+      </div>
+    </section>
+
+    <!-- ===== 3. Results ===== -->
+    <section id="results" hidden>
+
+      <!-- Verdict banner: GREEN / AMBER / RED -->
+      <div id="verdict-banner" class="verdict">
+        <div id="verdict-label" class="verdict-label"></div>
+        <div id="verdict-action" class="verdict-action"></div>
+        <div id="verdict-reason" class="verdict-reason"></div>
+      </div>
+
+      <div class="card">
+        <h3>Summary for the underwriter</h3>
+        <p id="summary"></p>
+      </div>
+
+      <div class="card">
+        <h3>Problems found <span id="flag-count" class="count"></span></h3>
+        <div id="flags"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Draft email to the broker</h3>
+          <button id="copy-email" class="btn-secondary" type="button">Copy email</button>
+        </div>
+        <dl class="email-meta">
+          <dt>To</dt><dd id="email-to"></dd>
+          <dt>Subject</dt><dd id="email-subject"></dd>
+        </dl>
+        <pre id="email-body" class="email-body"></pre>
+        <p id="written-by" class="muted small"></p>
+      </div>
+
+      <details class="card">
+        <summary>What the agent read</summary>
+        <div id="details"></div>
+      </details>
+
+      <details class="card">
+        <summary>Raw JSON response</summary>
+        <pre id="raw-json" class="code"></pre>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    The agent reads, checks and drafts. A person always makes the final decision.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

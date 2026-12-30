@@ -1,0 +1,145 @@
+{
+  "status": "done",
+  "verdict": "RED",
+  "verdict_reason": "Outside Tarnfield's appetite: 1 rule(s) broken.",
+  "summary": "Harborview Hotel Group LLC is a limited-service hotel in GA with 4 buildings and a total insured value of $37,900,000. The submission received a RED verdict because the total insured value exceeds Tarnfield's maximum of $25,000,000, placing it outside our appetite.",
+  "broker_email": {
+    "to": "Darnell Price <dprice@lowcountryig.example>",
+    "subject": "Underwriting Decision - Harborview Hotel Group LLC",
+    "body": "Hi Darnell,\n\nThank you for submitting the application for Harborview Hotel Group LLC. We regret to inform you that we are unable to proceed with this submission as it falls outside Tarnfield's appetite. Specifically, the total insured value of $37,900,000 exceeds our maximum limit of $25,000,000.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 1,
+  "flags": [
+    {
+      "type": "OUT_OF_APPETITE",
+      "message": "Total insured value $37,900,000 is above Tarnfield's maximum of $25,000,000.",
+      "sources": [
+        "property_schedule.xlsx"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Harborview Hotel Group LLC",
+    "business_type": "Hotel - limited service",
+    "description": "Owner-operator of 4 limited-service hotels. No restaurants or bars on site. Outdoor pools at 2 locations.",
+    "state": "GA",
+    "total_insured_value": 37900000,
+    "locations": [
+      {
+        "address": "1 Riverfront Plaza",
+        "city": "Savannah",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2004,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "455 Abercorn St",
+        "city": "Savannah",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2009,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "80 Tybee Rd",
+        "city": "Pooler",
+        "state": "GA",
+        "construction": "Joisted masonry",
+        "year_built": 1999,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "2600 Peachtree Ind Blvd",
+        "city": "Duluth",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2015,
+        "sprinklered": "Y"
+      }
+    ],
+    "signature_text": "/s/ Owner, Harborview Hotel Group LLC",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 4,
+    "total_insured_value": 37900000,
+    "locations": [
+      {
+        "address": "1 Riverfront Plaza",
+        "city": "Savannah",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2004,
+        "sprinklered": "Y",
+        "building_value": 9200000,
+        "contents_value": 1400000,
+        "business_income": 1600000,
+        "total_value": 12200000
+      },
+      {
+        "address": "455 Abercorn St",
+        "city": "Savannah",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2009,
+        "sprinklered": "Y",
+        "building_value": 7800000,
+        "contents_value": 1100000,
+        "business_income": 1300000,
+        "total_value": 10200000
+      },
+      {
+        "address": "80 Tybee Rd",
+        "city": "Pooler",
+        "state": "GA",
+        "construction": "Joisted masonry",
+        "year_built": 1999,
+        "sprinklered": "Y",
+        "building_value": 5100000,
+        "contents_value": 700000,
+        "business_income": 900000,
+        "total_value": 6700000
+      },
+      {
+        "address": "2600 Peachtree Ind Blvd",
+        "city": "Duluth",
+        "state": "GA",
+        "construction": "Masonry non-combustible",
+        "year_built": 2015,
+        "sprinklered": "Y",
+        "building_value": 6900000,
+        "contents_value": 900000,
+        "business_income": 1000000,
+        "total_value": 8800000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 2,
+    "claims": [
+      {
+        "date": "2023-07-19",
+        "type": "General Liability",
+        "description": "Guest slip at pool deck",
+        "amount": 12300,
+        "status": "Closed"
+      },
+      {
+        "date": "2025-10-02",
+        "type": "Property",
+        "description": "Wind damage to signage",
+        "amount": 9800,
+        "status": "Closed"
+      }
+    ]
+  }
+}

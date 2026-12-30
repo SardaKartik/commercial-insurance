@@ -1,0 +1,36 @@
+# Render Blueprint: tells Render how to build and run this project.
+#
+# ONE free web service runs the API *and* serves the web page (frontend/),
+# so there is one link and no cross-site (CORS) setup between two services.
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
+# Render will ask for SARVAM_API_KEY (it's never stored in GitHub).
+#
+# Free plan: the service sleeps after 15 minutes without visitors and takes
+# about a minute to wake up on the next visit.
+
+services:
+  - type: web
+    name: tarnfield-triage
+    runtime: python
+    plan: free
+
+    # Install the Python packages (requirements.txt lives in backend/)
+    buildCommand: pip install -r backend/requirements.txt
+
+    # Start the API. Render tells us which port to use in $PORT.
+    # 0.0.0.0 = accept connections from outside (not just this machine).
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+    # Render calls this to check the app started properly
+    healthCheckPath: /health
+
+    envVars:
+      # Same Python version as local development (must be a full version on Render)
+      - key: PYTHON_VERSION
+        value: 3.12.10
+
+      # The Sarvam API key. "sync: false" = Render asks you to paste it when
+      # you create the Blueprint, and keeps it secret. Never put it in this file.
+      - key: SARVAM_API_KEY
+        sync: false

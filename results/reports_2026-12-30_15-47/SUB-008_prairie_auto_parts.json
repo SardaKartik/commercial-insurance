@@ -1,0 +1,120 @@
+{
+  "status": "done",
+  "verdict": "RED",
+  "verdict_reason": "Outside Tarnfield's appetite: 2 rule(s) broken.",
+  "summary": "Prairie Auto Parts & Supply Co. is an auto parts store (retail/wholesale) located in IN with a total insured value of $4,500,000. The submission received a RED verdict because it is outside our appetite: the claims history contains 6 claims, exceeding the maximum allowed 4, and a single claim of $620,000 on 2024-02-18 for an electrical fire in the storage area exceeds the $250,000 large-loss limit.",
+  "broker_email": {
+    "to": "Greg Lambert <glambert@hoosierstate.example>",
+    "subject": "Submission Review: Prairie Auto Parts & Supply Co.",
+    "body": "Hi Greg,\n\nThank you for submitting the proposal for Prairie Auto Parts & Supply Co. We have reviewed the details provided.\n\nUnfortunately, we are unable to proceed with this submission as it falls outside our current underwriting appetite. Specifically, the claims history contains 6 claims, which exceeds the maximum allowed 4, and a claim of $620,000 on 2024-02-18 for an electrical fire in the storage area exceeds our $250,000 large-loss limit.\n\nWe appreciate your understanding.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 2,
+  "flags": [
+    {
+      "type": "OUT_OF_APPETITE",
+      "message": "6 claims in the claims history; the maximum allowed is 4.",
+      "sources": [
+        "loss_runs.pdf"
+      ]
+    },
+    {
+      "type": "OUT_OF_APPETITE",
+      "message": "Claim of $620,000 on 2024-02-18 (Electrical fire in storage area) is above the $250,000 large-loss limit.",
+      "sources": [
+        "loss_runs.pdf"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Prairie Auto Parts & Supply Co.",
+    "business_type": "Auto parts store - retail/wholesale",
+    "description": "Retail and wholesale auto parts store with attached storage. No repair or installation services.",
+    "state": "IN",
+    "total_insured_value": 4500000,
+    "locations": [
+      {
+        "address": "6020 E Washington St",
+        "city": "Indianapolis",
+        "state": "IN",
+        "construction": "Non-combustible",
+        "year_built": 1983,
+        "sprinklered": "N"
+      }
+    ],
+    "signature_text": "/s/ Owner, Prairie Auto Parts & Supply Co.",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 1,
+    "total_insured_value": 4500000,
+    "locations": [
+      {
+        "address": "6020 E Washington St",
+        "city": "Indianapolis",
+        "state": "IN",
+        "construction": "Non-combustible",
+        "year_built": 1983,
+        "sprinklered": "N",
+        "building_value": 2300000,
+        "contents_value": 1800000,
+        "business_income": 400000,
+        "total_value": 4500000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 6,
+    "claims": [
+      {
+        "date": "2022-04-10",
+        "type": "Property",
+        "description": "Break-in and theft of inventory",
+        "amount": 38000,
+        "status": "Closed"
+      },
+      {
+        "date": "2022-12-23",
+        "type": "Property",
+        "description": "Frozen pipe burst, water damage",
+        "amount": 51000,
+        "status": "Closed"
+      },
+      {
+        "date": "2023-06-02",
+        "type": "General Liability",
+        "description": "Customer tripped over pallet",
+        "amount": 19500,
+        "status": "Closed"
+      },
+      {
+        "date": "2024-02-18",
+        "type": "Property",
+        "description": "Electrical fire in storage area",
+        "amount": 620000,
+        "status": "Closed"
+      },
+      {
+        "date": "2024-11-30",
+        "type": "Property",
+        "description": "Break-in and theft of inventory",
+        "amount": 44000,
+        "status": "Closed"
+      },
+      {
+        "date": "2025-08-14",
+        "type": "Property",
+        "description": "Roof collapse under storm water",
+        "amount": 133000,
+        "status": "Open"
+      }
+    ]
+  }
+}

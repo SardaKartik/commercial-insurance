@@ -1,0 +1,121 @@
+{
+  "status": "done",
+  "verdict": "AMBER",
+  "verdict_reason": "In appetite, but 3 paperwork issue(s) need fixing before quoting.",
+  "summary": "Ridgeview Furniture Makers Inc. is a wood furniture manufacturing business located in NC with two buildings and a total insured value of $9,700,000. The submission is in appetite, but the triage verdict is AMBER due to three paperwork discrepancies that must be resolved before quoting.",
+  "broker_email": {
+    "to": "Alicia Moore <amoore@blueridgeci.example>",
+    "subject": "Submission Review: Ridgeview Furniture Makers Inc.",
+    "body": "Hi Alicia,\n\nThank you for submitting this proposal on behalf of Ridgeview Furniture Makers Inc. We have received the documents and identified a few items that need to be addressed before we can proceed.\n\nPlease review and reply with the following:\n- Building 1 (1400 Furniture Row) year built: the application states 1998, but the property schedule states 1989. Please confirm the correct year.\n- Building 2 address: the application states '123 Catawba Valley Rd', but the property schedule states '132 Catawba Valley Rd'. Please confirm the correct address.\n- Sprinkler status for Building 2 (132 Catawba Valley Rd): this is blank on the property schedule. Please provide the sprinkler status.\n\nWe look forward to receiving your response.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 3,
+  "flags": [
+    {
+      "type": "DATA_CONFLICT",
+      "message": "Building 1 (1400 Furniture Row) year built differs: application says 1998 but the property schedule says 1989.",
+      "sources": [
+        "application.pdf",
+        "property_schedule.xlsx"
+      ]
+    },
+    {
+      "type": "DATA_CONFLICT",
+      "message": "Building 2 address differs: application says '123 Catawba Valley Rd' but the property schedule says '132 Catawba Valley Rd'.",
+      "sources": [
+        "application.pdf",
+        "property_schedule.xlsx"
+      ]
+    },
+    {
+      "type": "MISSING_INFO",
+      "message": "Sprinkler status is blank for building 2 (132 Catawba Valley Rd) on the property schedule.",
+      "sources": [
+        "property_schedule.xlsx"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Ridgeview Furniture Makers Inc.",
+    "business_type": "Furniture manufacturing - wood",
+    "description": "Manufacturer of solid wood dining and bedroom furniture. Showroom at main plant. Dust collection system installed.",
+    "state": "NC",
+    "total_insured_value": 9700000,
+    "locations": [
+      {
+        "address": "1400 Furniture Row",
+        "city": "Hickory",
+        "state": "NC",
+        "construction": "Joisted masonry",
+        "year_built": 1998,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "123 Catawba Valley Rd",
+        "city": "Hickory",
+        "state": "NC",
+        "construction": "Non-combustible",
+        "year_built": 2008,
+        "sprinklered": null
+      }
+    ],
+    "signature_text": "/s/ Owner, Ridgeview Furniture Makers Inc.",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 2,
+    "total_insured_value": 9700000,
+    "locations": [
+      {
+        "address": "1400 Furniture Row",
+        "city": "Hickory",
+        "state": "NC",
+        "construction": "Joisted masonry",
+        "year_built": 1989,
+        "sprinklered": "Y",
+        "building_value": 4600000,
+        "contents_value": 1900000,
+        "business_income": 800000,
+        "total_value": 7300000
+      },
+      {
+        "address": "132 Catawba Valley Rd",
+        "city": "Hickory",
+        "state": "NC",
+        "construction": "Non-combustible",
+        "year_built": 2008,
+        "sprinklered": null,
+        "building_value": 1300000,
+        "contents_value": 1100000,
+        "business_income": 0,
+        "total_value": 2400000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 2,
+    "claims": [
+      {
+        "date": "2022-02-11",
+        "type": "Property",
+        "description": "Dust collector fire, contained",
+        "amount": 64000,
+        "status": "Closed"
+      },
+      {
+        "date": "2024-09-03",
+        "type": "General Liability",
+        "description": "Delivery driver injured on premises",
+        "amount": 15200,
+        "status": "Closed"
+      }
+    ]
+  }
+}

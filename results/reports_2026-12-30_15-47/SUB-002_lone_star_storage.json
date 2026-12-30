@@ -1,0 +1,99 @@
+{
+  "status": "done",
+  "verdict": "AMBER",
+  "verdict_reason": "In appetite, but 1 paperwork issue(s) need fixing before quoting.",
+  "summary": "Lone Star Storage & Distribution Inc. is a warehouse for general merchandise located in TX with two buildings and a total insured value of $7,250,000. The submission received an AMBER triage verdict because there is a 31% discrepancy between the application value of $5,000,000 and the property schedule total of $7,250,000, which must be resolved before quoting.",
+  "broker_email": {
+    "to": "Ray Delgado <rdelgado@pecosib.example>",
+    "subject": "Triage Result: Lone Star Storage & Distribution Inc.",
+    "body": "Hi Ray,\n\nThank you for submitting this proposal to Tarnfield Commercial Insurance.\n\nPlease review and confirm the following item before we can proceed:\n- Total insured value differs: the application states $5,000,000, but the property schedule adds up to $7,250,000 (31% difference).\n\nPlease reply with the corrected information.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 1,
+  "flags": [
+    {
+      "type": "VALUE_MISMATCH",
+      "message": "Total insured value differs: application says $5,000,000 but the property schedule adds up to $7,250,000 (31% difference).",
+      "sources": [
+        "application.pdf",
+        "property_schedule.xlsx"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Lone Star Storage & Distribution Inc.",
+    "business_type": "Warehouse - general merchandise",
+    "description": "Dry goods warehousing and distribution for regional grocery chains. No refrigerated storage. No hazardous materials.",
+    "state": "TX",
+    "total_insured_value": 5000000,
+    "locations": [
+      {
+        "address": "2200 Irving Blvd",
+        "city": "Dallas",
+        "state": "TX",
+        "construction": "Non-combustible",
+        "year_built": 1995,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "910 Industrial Ln",
+        "city": "Grand Prairie",
+        "state": "TX",
+        "construction": "Masonry non-combustible",
+        "year_built": 2011,
+        "sprinklered": "Y"
+      }
+    ],
+    "signature_text": "/s/ Owner, Lone Star Storage & Distribution Inc.",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 2,
+    "total_insured_value": 7250000,
+    "locations": [
+      {
+        "address": "2200 Irving Blvd",
+        "city": "Dallas",
+        "state": "TX",
+        "construction": "Non-combustible",
+        "year_built": 1995,
+        "sprinklered": "Y",
+        "building_value": 3400000,
+        "contents_value": 1200000,
+        "business_income": 300000,
+        "total_value": 4900000
+      },
+      {
+        "address": "910 Industrial Ln",
+        "city": "Grand Prairie",
+        "state": "TX",
+        "construction": "Masonry non-combustible",
+        "year_built": 2011,
+        "sprinklered": "Y",
+        "building_value": 1750000,
+        "contents_value": 450000,
+        "business_income": 150000,
+        "total_value": 2350000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 1,
+    "claims": [
+      {
+        "date": "2024-05-22",
+        "type": "Property",
+        "description": "Hail damage to roof",
+        "amount": 41200,
+        "status": "Closed"
+      }
+    ]
+  }
+}

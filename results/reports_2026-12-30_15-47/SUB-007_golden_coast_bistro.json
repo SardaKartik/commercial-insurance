@@ -1,0 +1,78 @@
+{
+  "status": "done",
+  "verdict": "RED",
+  "verdict_reason": "Outside Tarnfield's appetite: 1 rule(s) broken.",
+  "summary": "Golden Coast Bistro Inc. is a full-service restaurant located in California with a total insured value of $1,810,000. The submission received a RED verdict because Building 1 at 2140 Kettner Blvd is located in CA, which is not an approved state and falls outside Tarnfield's appetite.",
+  "broker_email": {
+    "to": "Lena Park <lpark@pacificcrest.example>",
+    "subject": "Submission for Golden Coast Bistro Inc. - RED Verdict",
+    "body": "Hi Lena,\n\nThank you for submitting the proposal for Golden Coast Bistro Inc. We have reviewed the details provided. Unfortunately, we must politely decline this submission as it falls outside our appetite. The business is located in California, which is not an approved state for our underwriting guidelines.\n\nWe appreciate your time and understanding.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 1,
+  "flags": [
+    {
+      "type": "OUT_OF_APPETITE",
+      "message": "Building 1 (2140 Kettner Blvd) is in CA, which is not an approved state.",
+      "sources": [
+        "property_schedule.xlsx"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Golden Coast Bistro Inc.",
+    "business_type": "Restaurant - full service",
+    "description": "Full-service restaurant, Californian cuisine. Beer and wine only (under 30% of sales). Seats 90.",
+    "state": "CA",
+    "total_insured_value": 1810000,
+    "locations": [
+      {
+        "address": "2140 Kettner Blvd",
+        "city": "San Diego",
+        "state": "CA",
+        "construction": "Joisted masonry",
+        "year_built": 1972,
+        "sprinklered": "Y"
+      }
+    ],
+    "signature_text": "/s/ Owner, Golden Coast Bistro Inc.",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 1,
+    "total_insured_value": 1810000,
+    "locations": [
+      {
+        "address": "2140 Kettner Blvd",
+        "city": "San Diego",
+        "state": "CA",
+        "construction": "Joisted masonry",
+        "year_built": 1972,
+        "sprinklered": "Y",
+        "building_value": 1100000,
+        "contents_value": 260000,
+        "business_income": 450000,
+        "total_value": 1810000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 1,
+    "claims": [
+      {
+        "date": "2024-12-01",
+        "type": "Property",
+        "description": "Kitchen grease fire, hood suppression activated",
+        "amount": 22000,
+        "status": "Closed"
+      }
+    ]
+  }
+}

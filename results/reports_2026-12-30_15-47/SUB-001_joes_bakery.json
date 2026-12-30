@@ -1,0 +1,97 @@
+{
+  "status": "done",
+  "verdict": "GREEN",
+  "verdict_reason": "In appetite, complete and consistent. Ready for an underwriter to price.",
+  "summary": "Joe's Family Bakery LLC is a retail bakery with on-site baking located in OH, with a total insured value of $3,710,000 across 2 buildings. The submission received a GREEN triage verdict as it is in appetite, complete and consistent, and ready for an underwriter to price.",
+  "broker_email": {
+    "to": "Megan Holt <mholt@buckeyerisk.example>",
+    "subject": "Submission Review: Joe's Family Bakery LLC",
+    "body": "Hi Megan,\n\nThank you for submitting the proposal for Joe's Family Bakery LLC. We have received all documentation and confirm that everything is complete and consistent, so we are passing it to an underwriter for pricing.\n\nKind regards,\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 0,
+  "flags": [],
+  "application": {
+    "business_name": "Joe's Family Bakery LLC",
+    "business_type": "Bakery - retail with on-site baking",
+    "description": "Retail bakery and cafe. Bread, pastries and coffee baked and sold on site. Seating for 30.",
+    "state": "OH",
+    "total_insured_value": 3710000,
+    "locations": [
+      {
+        "address": "418 High Street",
+        "city": "Columbus",
+        "state": "OH",
+        "construction": "Joisted masonry",
+        "year_built": 1978,
+        "sprinklered": "Y"
+      },
+      {
+        "address": "77 Commerce Park Dr",
+        "city": "Columbus",
+        "state": "OH",
+        "construction": "Non-combustible",
+        "year_built": 2006,
+        "sprinklered": "Y"
+      }
+    ],
+    "signature_text": "/s/ Owner, Joe's Family Bakery LLC",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 2,
+    "total_insured_value": 3710000,
+    "locations": [
+      {
+        "address": "418 High Street",
+        "city": "Columbus",
+        "state": "OH",
+        "construction": "Joisted masonry",
+        "year_built": 1978,
+        "sprinklered": "Y",
+        "building_value": 1450000,
+        "contents_value": 320000,
+        "business_income": 400000,
+        "total_value": 2170000
+      },
+      {
+        "address": "77 Commerce Park Dr",
+        "city": "Columbus",
+        "state": "OH",
+        "construction": "Non-combustible",
+        "year_built": 2006,
+        "sprinklered": "Y",
+        "building_value": 980000,
+        "contents_value": 410000,
+        "business_income": 150000,
+        "total_value": 1540000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 2,
+    "claims": [
+      {
+        "date": "2023-08-14",
+        "type": "Property",
+        "description": "Oven fire, smoke damage to kitchen",
+        "amount": 18400,
+        "status": "Closed"
+      },
+      {
+        "date": "2025-01-09",
+        "type": "General Liability",
+        "description": "Customer slip on wet floor",
+        "amount": 6750,
+        "status": "Closed"
+      }
+    ]
+  }
+}

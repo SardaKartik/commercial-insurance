@@ -1,0 +1,85 @@
+{
+  "status": "done",
+  "verdict": "RED",
+  "verdict_reason": "Outside Tarnfield's appetite: 1 rule(s) broken.",
+  "summary": "Neon Nights Entertainment LLC is a nightclub and bar with late-night entertainment located in Florida, with a total insured value of $4,350,000. The submission has been declined with a RED verdict because the business type is excluded under our policy, as the operation is a nightclub with a full bar where alcohol is the primary focus.",
+  "broker_email": {
+    "to": "Tanya Brooks <tbrooks@coastaledge.example>",
+    "subject": "Insurance Submission for Neon Nights Entertainment LLC",
+    "body": "Hi Tanya,\n\nThank you for submitting the proposal for Neon Nights Entertainment LLC. Unfortunately, we must politely decline this submission as the business type falls outside our underwriting appetite. Our guidelines exclude nightclubs, bars, and taverns where alcohol is the primary focus, and this operation is a nightclub with a full bar and late-night entertainment.\n\nTarnfield Underwriting Team"
+  },
+  "written_by": "sarvam",
+  "flag_count": 1,
+  "flags": [
+    {
+      "type": "OUT_OF_APPETITE",
+      "message": "Business type is excluded (Nightclubs, bars and taverns): The business is a nightclub with a full bar and late-night entertainment where alcohol is the primary focus.",
+      "sources": [
+        "application.pdf"
+      ]
+    }
+  ],
+  "application": {
+    "business_name": "Neon Nights Entertainment LLC",
+    "business_type": "Nightclub / bar with entertainment",
+    "description": "Nightclub with live DJ, full bar and dance floor. Open Thursday to Sunday, 9pm to 3am. Capacity 450.",
+    "state": "FL",
+    "total_insured_value": 4350000,
+    "locations": [
+      {
+        "address": "1150 Washington Ave",
+        "city": "Miami Beach",
+        "state": "FL",
+        "construction": "Masonry non-combustible",
+        "year_built": 1987,
+        "sprinklered": "Y"
+      }
+    ],
+    "signature_text": "/s/ Owner, Neon Nights Entertainment LLC",
+    "signed": true
+  },
+  "property_schedule": {
+    "location_count": 1,
+    "total_insured_value": 4350000,
+    "locations": [
+      {
+        "address": "1150 Washington Ave",
+        "city": "Miami Beach",
+        "state": "FL",
+        "construction": "Masonry non-combustible",
+        "year_built": 1987,
+        "sprinklered": "Y",
+        "building_value": 2800000,
+        "contents_value": 650000,
+        "business_income": 900000,
+        "total_value": 4350000
+      }
+    ]
+  },
+  "loss_runs": {
+    "years_covered": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "claim_count": 2,
+    "claims": [
+      {
+        "date": "2022-11-05",
+        "type": "General Liability",
+        "description": "Patron injured in altercation",
+        "amount": 85000,
+        "status": "Closed"
+      },
+      {
+        "date": "2024-03-17",
+        "type": "General Liability",
+        "description": "Patron fall on stairs",
+        "amount": 22500,
+        "status": "Closed"
+      }
+    ]
+  }
+}

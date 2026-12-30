@@ -1,0 +1,25 @@
+﻿Tarnfield Triage Desk - Scoreboard result
+Run on:  2026-12-30 15:46
+Model:   sarvam-105b-conversations
+Command: cd backend; .\.venv\Scripts\python.exe scripts\scoreboard.py  (server running)
+Result:  ALL PASSED (exit code 0)
+
+Tarnfield Triage Desk: Scoreboard
+============================================================================================
+Submission                            Expected  Agent   Issues caught  False alarms  Result
+--------------------------------------------------------------------------------------------
+SUB-001 Joe's Family Bakery LLC       GREEN     GREEN   0/0            0             PASS
+SUB-002 Lone Star Storage & Distribut AMBER     AMBER   1/1            0             PASS
+SUB-003 Neon Nights Entertainment LLC RED       RED     1/1            0             PASS
+SUB-004 Maple Street Dental Group PC  AMBER     AMBER   2/2            0             PASS
+SUB-005 Ridgeview Furniture Makers In AMBER     AMBER   3/3            0             PASS
+SUB-006 Harborview Hotel Group LLC    RED       RED     1/1            0             PASS
+SUB-007 Golden Coast Bistro Inc.      RED       RED     1/1            0             PASS
+SUB-008 Prairie Auto Parts & Supply C RED       RED     2/2            0             PASS
+============================================================================================
+Verdicts correct:            8/8
+Planted issues caught:       11/11
+False alarms:                0
+Average time per submission: 2.0s
+
+All submissions passed.
